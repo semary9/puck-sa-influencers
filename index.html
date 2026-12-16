@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Fold It Your Way | Proposal by Notion</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A private proposal for Puck, prepared by Notion. Enter the PIN to open it.">
+<meta property="og:title" content="Fold It Your Way">
+<meta property="og:description" content="A private proposal for Puck, prepared by Notion.">
+<meta name="theme-color" content="#192A6C">
+<link rel="icon" href="g/puck-logo.png">
+<style>
+@font-face{font-family:Sansita;src:url(fonts/sansita-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#192A6C;--blue:#2C74B9;--gold:#B0974E;--paper:#FFFDF7;--sky:#68C0EB;--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:linear-gradient(135deg,#2C74B9 0%,#192A6C 100%) fixed;color:#fff;font-family:"Nunito Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.gate{min-height:100%;display:grid;place-items:center;padding:24px;text-align:center}
+.gate-c{width:min(460px,100%)}
+.logo{width:104px;height:auto;display:block;margin:0 auto 24px}
+.gate-e{font:700 12px/1 Sansita,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+h1{font:700 clamp(44px,10vw,72px)/.95 Sansita,"Trebuchet MS",sans-serif;color:var(--gold);margin:12px 0 14px}
+.gate-p{font-size:17px;line-height:1.45;color:#DCE5F6}
+form{margin-top:26px;display:grid;justify-items:center;gap:18px}
+.gate-in{position:relative;display:grid;grid-template-columns:repeat(4,58px);gap:12px;cursor:text}
+.gate-in i{height:70px;border-radius:5px;background:var(--paper);display:grid;place-items:center;border-top:5px solid var(--blue);box-shadow:0 16px 22px -14px rgba(4,12,32,.8);transition:transform .3s var(--spring),border-color .2s}
+.gate-in i:nth-child(1){transform:rotate(-3deg)}.gate-in i:nth-child(2){transform:rotate(2deg)}.gate-in i:nth-child(3){transform:rotate(-1.5deg)}.gate-in i:nth-child(4){transform:rotate(2.5deg)}
+.gate-in i::after{content:'';width:14px;height:14px;border-radius:50%;background:var(--navy);scale:0;transition:scale .3s var(--spring)}
+.gate-in i.f::after{scale:1}
+.gate-in:focus-within i.at{border-top-color:var(--gold);transform:translateY(-4px) rotate(0)}
+.gate-in input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;font-size:16px;cursor:text}
+.gate-in.bad{animation:no .4s}
+.gate-in.bad i{border-top-color:#E05A4F}
+.busy .gate-in i::after{animation:pulse 1s infinite}
+.busy .gate-in i:nth-child(2)::after{animation-delay:.12s}.busy .gate-in i:nth-child(3)::after{animation-delay:.24s}.busy .gate-in i:nth-child(4)::after{animation-delay:.36s}
+@keyframes pulse{50%{scale:.55}}
+@keyframes no{20%{translate:-9px 0}40%{translate:8px 0}60%{translate:-6px 0}80%{translate:4px 0}}
+.btn{font:700 15px Sansita,sans-serif;border:0;background:#FFF3CF;color:var(--navy);border-radius:999px;padding:13px 28px;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:#fff;transform:translateY(-2px)}.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gate-m{min-height:1.5em;margin-top:14px;font-weight:700;font-size:15px}
+.bar{height:4px;width:min(240px,70%);margin:10px auto 0;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;opacity:0;transition:opacity .3s}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .25s}
+.busy .bar{opacity:1}
+.gate-by{margin-top:26px;display:flex;align-items:center;justify-content:center;gap:12px;font:700 12px Sansita,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#DCE5F6}
+.gate-by img{width:40px}
+noscript p{margin-top:16px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="gate" id="gate">
+  <div class="gate-c">
+    <img class="logo" src="g/puck-logo.png" alt="Puck">
+    <p class="gate-e">Puck, Ramadan 2027, KSA</p>
+    <h1>Fold It Your Way</h1>
+    <p class="gate-p">This proposal is private. Enter the 4 digit PIN to open it.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <label class="gate-in" id="w" for="pin"><i></i><i></i><i></i><i></i><input id="pin" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="4 digit PIN" aria-describedby="m"></label>
+      <button type="submit" class="btn" id="go">Open the proposal</button>
+    </form>
+    <p class="gate-m" id="m" role="status"></p>
+    <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    <p class="gate-by">Prepared by <img src="g/notion-white.png" alt="Notion"></p>
+    <noscript><p>Please turn on JavaScript to open this proposal.</p></noscript>
+  </div>
+</main>
+<script>
+/* The proposal and its pictures are stored encrypted (AES-GCM). The key comes from the PIN (PBKDF2, SHA-256),
+   so nothing readable is served until the right PIN is entered. Unlocking is remembered for this tab only. */
+(function(){
+  var SALT='qbyXZEDgzaQvF6g9aUs/TQ==',ITER=600000,KEY='puck-pin';
+  var form=document.getElementById('f'),pin=document.getElementById('pin'),wrap=document.getElementById('w'),msg=document.getElementById('m'),go=document.getElementById('go'),bar=document.getElementById('bar'),cells=[].slice.call(wrap.querySelectorAll('i')),busy=false;
+  var cs=window.crypto&&window.crypto.subtle;
+  function b64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+  function get(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('net');return r.arrayBuffer()})}
+  var pageP=get('d/p.bin');pageP.catch(function(){});
+  function paint(){var n=pin.value.length;cells.forEach(function(c,i){c.classList.toggle('f',i<n);c.classList.toggle('at',i===Math.min(n,3))})}
+  function key(p){return cs.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']).then(function(k){return cs.deriveKey({name:'PBKDF2',salt:b64(SALT),iterations:ITER,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt'])})}
+  function dec(k,buf){var u=new Uint8Array(buf);return cs.decrypt({name:'AES-GCM',iv:u.slice(0,12)},k,u.slice(12))}
+  function state(on,t){busy=on;document.body.classList.toggle('busy',on);go.disabled=on;pin.disabled=on;msg.textContent=t||''}
+  function fail(t,clear){
+    state(false,t);if(clear){pin.value='';paint()}
+    wrap.classList.remove('bad');void wrap.offsetWidth;wrap.classList.add('bad');try{pin.focus()}catch(e){}
+  }
+  function open(p,remembered){
+    if(busy)return;if(!cs){state(false,'This browser cannot open the proposal. Please try a current version of Chrome, Safari or Edge.');return}
+    state(true,'Opening the proposal');bar.style.width='8%';
+    var k;
+    key(p).then(function(kk){k=kk;return pageP}).then(function(buf){
+      return dec(k,buf).catch(function(){throw new Error('pin')});
+    }).then(function(plain){
+      try{sessionStorage.setItem(KEY,p)}catch(e){}
+      var text=new TextDecoder().decode(plain),cut=text.indexOf('\n'),man=JSON.parse(text.slice(0,cut)),html=text.slice(cut+1);
+      var files=Object.keys(man),done=0,urls={};bar.style.width='15%';
+      return Promise.all(files.map(function(f){
+        return get('d/'+man[f].n).then(function(b){return dec(k,b)}).then(function(img){
+          urls[f]=URL.createObjectURL(new Blob([img],{type:man[f].t}));done++;bar.style.width=(15+85*done/files.length)+'%';
+        });
+      })).then(function(){
+        html=html.replace(/img\/([a-z0-9-]+\.(?:jpg|png))/g,function(m,f){return urls[f]||m});
+        document.open();document.write(html);document.close();
+      });
+    }).catch(function(e){
+      if(e&&e.message==='pin'){try{sessionStorage.removeItem(KEY)}catch(x){}fail(remembered?'':'That PIN is not right. Please try again.',true)}
+      else fail('The proposal could not load. Check the connection and try again.',false);
+    });
+  }
+  function check(){if(pin.value.length<4){msg.textContent='Enter all 4 digits.';return}open(pin.value,false)}
+  pin.addEventListener('input',function(){pin.value=pin.value.replace(/[^0-9]/g,'').slice(0,4);msg.textContent='';wrap.classList.remove('bad');paint();if(pin.value.length===4)check()});
+  form.addEventListener('submit',function(e){e.preventDefault();check()});
+  paint();
+  var saved=null;try{saved=sessionStorage.getItem(KEY)}catch(e){}
+  if(saved&&/^\d{4}$/.test(saved)){pin.value=saved;paint();open(saved,true)}else{try{pin.focus({preventScroll:true})}catch(e){}}
+})();
+</script>
+</body>
+</html>
